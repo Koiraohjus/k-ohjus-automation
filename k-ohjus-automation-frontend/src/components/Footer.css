@@ -1,0 +1,26 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #1f2937;
+}
+
+.company,
+.contact {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.company p,
+.contact a,
+.company h3,
+.contact h3 {
+  margin: 0;
+}
+
+.footer a,
+.footer a:visited {
+  color: #1fa7e8;
+}

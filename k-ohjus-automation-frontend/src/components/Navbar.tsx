@@ -8,10 +8,10 @@ const Navbar = () => {
     <div className='navbar'>
       <img src={logo} className='logo'/>
       <div className='navbar-links'>
-        <NavLink to="/">Home</NavLink>
-        <NavLink to="/services">Services</NavLink>
-        <NavLink to="/references">References</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/">Koti</NavLink>
+        <NavLink to="/services">Palvelut</NavLink>
+        <NavLink to="/references">Referenssit</NavLink>
+        <NavLink to="/contact">Yhteys</NavLink>
       </div>
     </div>
   )

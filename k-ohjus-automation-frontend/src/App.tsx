@@ -11,15 +11,18 @@ import Contact from './pages/Contact'
 const App = () => {
 
   return(
-    <div>
+    <div className="app">
       <BrowserRouter>
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/references" element={<References />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <main className='main'>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/references" element={<References />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+        <Footer/>
       </BrowserRouter>
     </div>
   )
