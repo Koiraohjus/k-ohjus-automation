@@ -36,17 +36,30 @@
   object-fit: cover;
 }
 
-* {
-  outline: 1px solid red;
-}
-
 @media (max-width: 768px) {
   .home {
     grid-template-columns: 1fr;
+    padding: 2rem 1rem;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: normal;
+  }
+
+  .hero-image{
+    width: 100%;
+    min-width: 0;
   }
 
   .hero-image img {
+    display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
   }
 }
