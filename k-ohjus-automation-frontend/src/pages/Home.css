@@ -36,6 +36,10 @@
   object-fit: cover;
 }
 
+* {
+  outline: 1px solid red;
+}
+
 @media (max-width: 768px) {
   .home {
     grid-template-columns: 1fr;
