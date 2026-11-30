@@ -40,3 +40,13 @@
 .contact-form button:hover {
   opacity: 0.9;
 }
+
+.success-message {
+  color: green;
+  font-weight: 600;
+}
+
+.error-message {
+  color: red;
+  font-weight: 600;
+}

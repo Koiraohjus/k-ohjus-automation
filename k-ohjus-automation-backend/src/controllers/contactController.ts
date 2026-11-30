@@ -15,6 +15,15 @@ export const createContact = async (
       email,
       message
     } = req.body
+    if (
+      !name?.trim() ||
+      !email?.trim() ||
+      !message?.trim()
+    ) {
+  return res.status(400).json({
+    error: 'Missing required fields'
+    })
+  }
 //Insert new contact from site
     const result = await pool.query(
       `INSERT INTO contacts
@@ -24,11 +33,16 @@ export const createContact = async (
       [name, company, phone, email, message]
     )
 //Return created contact
-    res.status(201).json(result.rows[0])
+    res.status(201).json({
+      success: true,
+      message: 'Contact created successfully',
+      contact: result.rows[0]
+})
   } catch (error) {
     console.error(error)
 
     res.status(500).json({
+      success: false,
       error: 'Failed to create contact'
     })
   }
