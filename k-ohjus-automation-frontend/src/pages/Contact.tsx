@@ -1,4 +1,5 @@
 import './Contact.css'
+import ContactForm from '../components/ContactForm'
 
 const Contact = () => {
     return(
@@ -13,8 +14,8 @@ const Contact = () => {
             <a href='https://github.com/Koiraohjus'>GitHub</a>
           </div>
           <div className='contact-card'>
-            <p>Yhteistyö</p>
-            <p>Tarjoan palveluita automaatio- ja ohjelmistokehitykseen liittyen</p>
+            <p>Ota yhteyttä</p>
+            <ContactForm/>
           </div>
         </div>
       </div>

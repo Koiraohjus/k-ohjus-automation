@@ -1,0 +1,12 @@
+POST http://localhost:3001/api/contact
+Content-Type: application/json
+
+{
+  "name": "Matti Meikäläinen",
+  "company": "Yritys Oy",
+  "phone": "0401234567",
+  "email": "matti@testi.fi",
+  "message": "Tarvitsisin PLC-ohjelmointia"   
+}
+###
+GET http://localhost:3001/api/contact

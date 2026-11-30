@@ -1,0 +1,42 @@
+.contact-form{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.contact-form input
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.contact-form input:focus
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #1fa7e8;
+}
+
+.contact-form textarea{
+  min-height: 150px;
+  resize: vertical;
+}
+.contact-form label {
+  margin-bottom: -0.5rem;
+}
+
+.contact-form button{
+  background-color: #1fa7e8;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  opacity: 0.9;
+}
