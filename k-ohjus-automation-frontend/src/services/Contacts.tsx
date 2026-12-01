@@ -1,6 +1,6 @@
 import axios from 'axios'
 const baseUrl = 'https://k-ohjus-automation-backend.onrender.com/api/contact'
-
+///testi
 interface NewContact {
   name: string
   company: string
