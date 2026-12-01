@@ -1,6 +1,6 @@
 import './ContactForm.css'
 import { useState} from 'react'
-import { createContact } from '../services/Contacts'
+import { createContact } from '../services/ContactService'
 
 const ContactForm = () => {
     const [name, setName] = useState('')
