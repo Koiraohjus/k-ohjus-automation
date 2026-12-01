@@ -1,5 +1,5 @@
 import axios from 'axios'
-const baseUrl = 'http://localhost:3001/api/contact'
+const baseUrl = 'https://k-ohjus-automation-backend.onrender.com/api/contact'
 
 interface NewContact {
   name: string
