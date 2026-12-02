@@ -21,7 +21,7 @@ const App = () => {
             <Route path="/services" element={<Services />} />
             <Route path="/references" element={<References />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/Admin" element={<Admin />} />
+            <Route path="/admin" element={<Admin />} />
           </Routes>
         </main>
         <Footer/>
