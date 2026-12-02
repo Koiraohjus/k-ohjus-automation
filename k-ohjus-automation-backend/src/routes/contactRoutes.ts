@@ -7,6 +7,6 @@ router.post('/', createContact)
 
 router.get('/', getContacts)
 
-router.patch('/', toggleHandled)
+router.patch('/:id', toggleHandled)
 
 export default router
