@@ -22,4 +22,9 @@ export const createContact = async (
   return response.data
 }
 
-
+export const toggleHandled = async (id: number) => {
+  const response = await axios.patch(
+    `${baseUrl}/${id}`
+  )
+  return response.data
+}

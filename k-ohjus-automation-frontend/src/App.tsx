@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route} from 'react-router-dom'
+import Admin from './pages/Admin'
 
 import './App.css'
 import Navbar from './components/Navbar'
@@ -20,6 +21,7 @@ const App = () => {
             <Route path="/services" element={<Services />} />
             <Route path="/references" element={<References />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/Admin" element={<Admin />} />
           </Routes>
         </main>
         <Footer/>

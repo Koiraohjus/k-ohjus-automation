@@ -52,8 +52,37 @@ export const getContacts = async (
   req: Request,
   res: Response
 ) => {
-  const result = await pool.query(
+  try {const result = await pool.query(
     'SELECT * FROM contacts ORDER BY created_at DESC'
   )
-  res.json(result.rows)
+  res.status(200).json(result.rows)
+}  catch (error) {
+    console.error(error)
+    res.status(500).json({
+      success: false,
+      error: 'Failed to retrieve contacts'
+    })
+  }
+}
+
+export const toggleHandled = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { id } = req.params
+    const result = await pool.query(
+      `UPDATE contacts
+      SET handled = NOT handled
+      WHERE id = $1
+      RETURNING *`,
+      [id]
+    )
+    res.status(200).json(result.rows[0])
+  }catch (error){
+    console.error(error)
+    res.status(500).json({
+      error: 'Failed to update contact'
+    })
+  }
 }
