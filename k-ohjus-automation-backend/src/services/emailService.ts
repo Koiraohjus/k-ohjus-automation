@@ -17,8 +17,7 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
-console.log(process.env.EMAIL_USER)
-console.log(process.env.EMAIL_PASS?.length)
+console.log(require("dns").getServers())
 transporter.verify((error) => {
   if (error) {
     console.error("VERIFY:", error);
