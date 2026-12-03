@@ -6,7 +6,7 @@ on:
       - "k-ohjus-automation-backend/**"
   pull_request:
     paths:
-      - "k-ohjus-automation-backend/backend/**"
+      - "k-ohjus-automation-backend/**"
 
 jobs:
   build:
@@ -17,12 +17,17 @@ jobs:
         working-directory: k-ohjus-automation-backend
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - run: npm ci
-
-      - run: npm run build
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Docker image
+        run: docker build -t kohjus-backend .
+      - name: Build
+        run: npm run build
