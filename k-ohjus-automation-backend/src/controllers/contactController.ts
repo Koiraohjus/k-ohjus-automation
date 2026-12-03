@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
 import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
-import { contactCounter } from '../metrics.js';
+import { contactCounter, contactsCompletedCounter } from '../metrics.js';
 
 //Function which can be exported
 export const createContact = async (
@@ -123,7 +123,7 @@ export const deleteContact = async (
        WHERE id = $1`,
       [id]
     )
-
+    contactsCompletedCounter.inc()
     res.status(204).end()
 
   } catch (error) {
