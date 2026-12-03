@@ -34,6 +34,7 @@ export const createContact = async (
        RETURNING *`,
       [name, company, phone, email, message]
     )
+    contactCounter.inc()
     const contact = {
       name,
       company,
@@ -100,7 +101,7 @@ export const toggleHandled = async (
       RETURNING *`,
       [id]
     )
-    contactCounter.inc()
+  
     res.status(200).json(result.rows[0])
   }catch (error){
     console.error(error)
