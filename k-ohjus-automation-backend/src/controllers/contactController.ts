@@ -43,11 +43,15 @@ export const createContact = async (
 
     try {
       await sendContactNotification(contact);
-      await sendConfirmationEmail(contact);
     } catch (error) {
-      console.error("Email failed:", error);
+      console.error("Admin email failed:", error);
     }
 
+    try {
+      await sendConfirmationEmail(contact);
+    } catch (error) {
+      console.error("Confirmation email failed:", error);
+    }
 //Return created contact
     res.status(201).json({
       success: true,
