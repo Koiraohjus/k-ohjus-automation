@@ -154,8 +154,5 @@ npm run dev
 Frontend ja backend on julkaistu Renderissä.
 
 ## Tulevat ominaisuudet
-
 - Yhteydenottojen vienti CSV-muotoon
 - Admin-tilastot
-- Docker-kontitus
-- GitHub Actions CI/CD
