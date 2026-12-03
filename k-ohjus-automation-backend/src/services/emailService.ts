@@ -7,11 +7,11 @@ export interface ContactData {
   email: string;
   message: string;
 }
-console.log("EMAIL_USER:", process.env.EMAIL_USER)
-console.log("EMAIL_PASS exists:", !!process.env.EMAIL_PASS)
-console.log("NOTIFICATION_EMAIL:", process.env.NOTIFICATION_EMAIL)
+
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
