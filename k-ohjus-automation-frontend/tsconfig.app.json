@@ -22,5 +22,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../k-ohjus-automation-backend/src/services/emailService.ts"]
+  "include": ["src"]
 }
