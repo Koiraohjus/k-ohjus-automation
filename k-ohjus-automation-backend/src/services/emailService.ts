@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS?.replace(/\s/g, ""),
   },
 });
-s
+
 transporter.verify((error) => {
   if (error) {
     console.error("VERIFY:", error);
