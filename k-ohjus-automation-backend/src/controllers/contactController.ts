@@ -33,14 +33,13 @@ export const createContact = async (
        RETURNING *`,
       [name, company, phone, email, message]
     )
-   const contact = {
-    name,
-    company,
-    phone,
-    email,
-    message,
+    const contact = {
+      name,
+      company,
+      phone,
+      email,
+      message,
     };
-
    /* try {
       await sendContactNotification(contact);
     } catch (error) {
@@ -57,7 +56,13 @@ export const createContact = async (
       success: true,
       message: 'Contact created successfully',
       contact: result.rows[0]
-})
+      }      
+    )
+    sendContactNotification(contact)
+    .catch(err => console.error(err))
+
+    sendConfirmationEmail(contact)
+    .catch(err => console.error(err))
   } catch (error) {
     console.error(error)
 
