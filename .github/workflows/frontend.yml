@@ -1,0 +1,34 @@
+name: Frontend CI
+#Run on change
+on:
+  push:
+    paths:
+      - "k-ohjus-automation-frontend/**"
+  pull_request:
+    paths:
+      - "k-ohjus-automation-frontend/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+       #Run every action in this directory
+        working-directory: k-ohjus-automation-frontend
+
+    steps:
+      # Clone repository on Ubuntu
+      - name: Checkout code
+        uses: actions/checkout@v4
+      # Install Node
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      #Install packages
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
