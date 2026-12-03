@@ -36,7 +36,7 @@ export const sendConfirmationEmail = async (
 
   try{
   console.log("Sending confirmation to:", contact.email);
-  await resend.emails.send({
+  const result = await resend.emails.send({
     from: "onboarding@resend.dev",
     to: contact.email,
     subject: "Kiitos yhteydenotostasi",
@@ -54,6 +54,7 @@ export const sendConfirmationEmail = async (
       K-Ohjus Automation</p>
     `,
   });
+    console.log(result);
   }catch (error){
     console.error("Confirmation email error:", error);
   }
