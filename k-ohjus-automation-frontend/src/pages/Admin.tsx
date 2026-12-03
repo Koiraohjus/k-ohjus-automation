@@ -28,6 +28,9 @@ const Admin = () => {
     }
   }, [token, navigate])
 
+  console.log("contacts:", contacts);
+  console.log("type:", typeof contacts);
+  console.log("isArray:", Array.isArray(contacts));
   const totalCount = contacts.length
   const openCount = contacts.filter(
   contact => !contact.handled
