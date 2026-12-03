@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
-import { sendContactNotification } from "../services/emailService.js";
+import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
 
 //Function which can be exported
 export const createContact = async (
@@ -33,16 +33,19 @@ export const createContact = async (
        RETURNING *`,
       [name, company, phone, email, message]
     )
+   const contact = {
+    name,
+    company,
+    phone,
+    email,
+    message,
+    };
+
     try {
-      await sendContactNotification({
-        name,
-        company,
-        phone,
-        email,
-        message,
-      });
+      await sendContactNotification(contact);
+      await sendConfirmationEmail(contact);
     } catch (error) {
-      console.error("Email notification failed:", error);
+      console.error("Email failed:", error);
     }
 
 //Return created contact

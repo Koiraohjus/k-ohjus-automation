@@ -26,7 +26,6 @@ export const getContacts = async () => {
 export const createContact = async (
   newContact: NewContact
 ) => {
-  console.log(newContact)
   const response= await axios.post(baseUrl, newContact)
   return response.data
 }
