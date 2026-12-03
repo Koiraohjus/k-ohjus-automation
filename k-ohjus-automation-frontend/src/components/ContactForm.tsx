@@ -10,7 +10,11 @@ const ContactForm = () => {
     const [message, setMessage] = useState('')
     const [error, setError] = useState("")
     const [success, setSuccess] = useState("")
-
+console.log({
+  name,
+  email,
+  success
+})
     const handleSubmit = async (event: React.FormEvent) => {
       event.preventDefault()
 
@@ -30,6 +34,13 @@ const ContactForm = () => {
         setError('')
         setSuccess('')
         await createContact(newContact)
+
+
+  console.log('API OK')
+
+  setSuccess('Viesti lähetetty onnistuneesti')
+
+  console.log('SETTING EMPTY VALUES')
 
         setSuccess('Viesti lähetetty onnistuneesti')
         setName('')
