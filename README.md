@@ -155,7 +155,6 @@ Frontend ja backend on julkaistu Renderissä.
 
 ## Tulevat ominaisuudet
 
-- Sähköposti-ilmoitus uusista yhteydenotoista
 - Yhteydenottojen vienti CSV-muotoon
 - Admin-tilastot
 - Docker-kontitus
