@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route} from 'react-router-dom'
-const x: string = 123
 import './App.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
