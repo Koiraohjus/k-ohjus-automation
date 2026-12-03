@@ -1,40 +1,21 @@
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export interface ContactData {
-   name: string;
+  name: string;
   company: string;
   phone: string;
   email: string;
   message: string;
 }
 
-const transporter = nodemailer.createTransport({
-  host: "smtp.office365.com",
-  port: 587,
-  secure: false,
-  requireTLS: true,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-  logger: true,
-  debug: true,
-});
-
-transporter.verify((error) => {
-  if (error) {
-    console.error("VERIFY:", error);
-  } else {
-    console.log("SMTP READY");
-  }
-})
-
 export const sendContactNotification = async (
   contact: ContactData
 ) => {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
-    to: process.env.NOTIFICATION_EMAIL,
+  await resend.emails.send({
+    from: "onboarding@resend.dev",
+    to: process.env.NOTIFICATION_EMAIL!,
     subject: "Uusi yhteydenotto verkkosivuilta",
     html: `
       <h2>Uusi yhteydenotto</h2>
@@ -49,12 +30,11 @@ export const sendContactNotification = async (
     `,
   });
 };
-
 export const sendConfirmationEmail = async (
   contact: ContactData
 ) => {
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
+  await resend.emails.send({
+    from: "onboarding@resend.dev",
     to: contact.email,
     subject: "Kiitos yhteydenotostasi",
     html: `
@@ -67,22 +47,8 @@ export const sendConfirmationEmail = async (
         mahdollisimman pian.
       </p>
 
-      <p><strong>Lähettämäsi tiedot:</strong></p>
-
-      <p>Nimi: ${contact.name}</p>
-      <p>Yritys: ${contact.company}</p>
-      <p>Puhelin: ${contact.phone}</p>
-      <p>Sähköposti: ${contact.email}</p>
-      <p><strong>Viestisi:</strong></p>
-
-      <blockquote style="border-left: 4px solid #ccc; padding-left: 12px; margin-left: 0;">
-        ${contact.message}
-      </blockquote>
-
-      <p>
-        Ystävällisin terveisin,<br>
-        K-Ohjus Automation
-      </p>
+      <p>Ystävällisin terveisin,<br>
+      K-Ohjus Automation</p>
     `,
   });
 };
