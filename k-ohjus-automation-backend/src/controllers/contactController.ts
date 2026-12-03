@@ -49,14 +49,15 @@ export const createContact = async (
       }      
     )
     try {
-      /*await sendContactNotification(contact);
-      } catch (error) {
-        console.error(error)
-      }*/
-        await sendConfirmationEmail(contact);
-      } catch (error) {
-        console.error(error)
-      }
+      await sendContactNotification(contact);
+    } catch (error) {
+      console.error(error)
+    }
+    try{
+      await sendConfirmationEmail(contact);
+    } catch (error) {
+      console.error(error)
+    }
      
   } catch (error) {
     console.error(error)

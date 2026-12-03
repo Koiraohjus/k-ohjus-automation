@@ -14,10 +14,10 @@ const transporter = nodemailer.createTransport({
   secure: true,
   auth: {
     user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
+    pass: process.env.EMAIL_PASS?.replace(/\s/g, ""),
   },
 });
-
+s
 transporter.verify((error) => {
   if (error) {
     console.error("VERIFY:", error);
