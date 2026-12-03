@@ -1,5 +1,5 @@
 import axios from 'axios'
-const baseUrl = 'https://k-ohjus-automation-backend.onrender.com/api/contact'
+const baseUrl = 'https://k-ohjus-automation-backend.onrender.com/api'
 
 export const login = async (credentials: {
   username: string
