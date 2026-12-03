@@ -7,6 +7,7 @@ app.use(cors());
 app.use(express.json());
 //Use this endpoint for contact router
 app.use('/api/contact', contactRouter);
+
 app.get('/api/health', async (_req, res) => {
     const result = await pool.query('SELECT NOW()');
     res.json({ status: 'ok',

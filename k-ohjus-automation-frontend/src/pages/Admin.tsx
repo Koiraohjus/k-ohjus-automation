@@ -15,6 +15,16 @@ interface Contact {
 
 const Admin = () => {
   const [contacts, setContacts] = useState<Contact[]>([])
+  const [filter, setFilter] = useState('all')
+
+  const totalCount = contacts.length
+  const openCount = contacts.filter(
+  contact => !contact.handled
+).length
+
+const handledCount = contacts.filter(
+  contact => contact.handled
+).length
 
   useEffect(() => {
     const fetchContacs = async() =>{
@@ -31,11 +41,53 @@ const Admin = () => {
     setContacts(data)
   }
 
+  const filteredContacts = contacts.filter(contact => {
+    if(filter === 'open'){
+      return !contact.handled
+    }
+    if(filter === "handled"){
+      return contact.handled
+    }
+    return true
+  })
+
   return(
         <div className="admin-page">
       <h1>Yhteydenotot</h1>
 
-      {contacts.map(contact => (
+      <div className="filter-buttons">
+        <button
+        className={
+          filter === 'all'
+          ? 'active-filter'
+          : ''
+        }
+          onClick={() => setFilter('all')}>
+          Kaikki ({totalCount})
+        </button>
+
+        <button
+          className={
+            filter === 'open'
+            ? 'active-filter'
+            : ''
+          }
+          onClick={() => setFilter('open')}>
+          Käsittelemättömät ({openCount})
+        </button>
+
+        <button
+          className={
+            filter === 'handled'
+            ? 'active-filter'
+            : ''
+          }
+          onClick={() => setFilter('handled')}>
+          Käsitellyt ({handledCount})
+        </button>
+      </div>
+
+      {filteredContacts.map(contact => (
         <div key={contact.id} className="contact-card">
           <h3>{contact.name}</h3>
 
@@ -74,7 +126,13 @@ const Admin = () => {
               {contact.handled ? 'Kyllä' : 'Ei'}
             </span>
           </p>
-          <button onClick={() => handleToggle(contact.id)}>
+          <button 
+            className={
+              contact.handled
+                ? 'handled-button'
+                : 'unhandled-button'
+            }
+            onClick={() => handleToggle(contact.id)}>
             {contact.handled
               ? 'Palauta käsittelemättömäksi'
               : 'Merkitse käsitellyksi'}

@@ -9,7 +9,6 @@ const Home = () => {
           <p className='hero-subtitle'>Älykkäitä automaatio- ja ohjelmistoratkaisuja.</p>
           <p>Yhdistämme automaatiotekniikan ja ohjelmistokehityksen osaamisen tarjotaksemme 
             luotettavia ratkaisuja teollisuuden ja digitaalisten palveluiden tarpeisiin.</p>
-          <h1>BUILD TEST 12345</h1>
         </div>
         <div className="hero-image">
           <img src={logo}/>
