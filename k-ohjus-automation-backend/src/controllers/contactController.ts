@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
 import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
-import { contactCounter, contactsCompletedCounter } from '../metrics.js';
+import { contactsCreatedCounter , contactsCompletedCounter } from '../metrics.js';
 
 //Function which can be exported
 export const createContact = async (
@@ -34,7 +34,7 @@ export const createContact = async (
        RETURNING *`,
       [name, company, phone, email, message]
     )
-    contactCounter.inc()
+    contactsCreatedCounter.inc()
     const contact = {
       name,
       company,
