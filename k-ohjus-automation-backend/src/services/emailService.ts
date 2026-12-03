@@ -18,6 +18,14 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+transporter.verify((error) => {
+  if (error) {
+    console.error("VERIFY:", error);
+  } else {
+    console.log("SMTP READY");
+  }
+})
+
 export const sendContactNotification = async (
   contact: ContactData
 ) => {
