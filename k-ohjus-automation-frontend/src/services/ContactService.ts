@@ -31,6 +31,20 @@ export const createContact = async (
   return response.data
 }
 
+export const deleteContact = async (
+  id: number
+) => {
+  const response = await axios.delete(
+    `${baseUrl}/${id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${getToken()}`
+      }
+    }
+  )
+  return response.data
+}
+
 export const toggleHandled = async (
   id: number
 ) => {

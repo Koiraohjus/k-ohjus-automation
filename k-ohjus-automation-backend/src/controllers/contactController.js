@@ -36,3 +36,7 @@ export const getContacts = async (req, res) => {
     const result = await pool.query('SELECT * FROM contacts ORDER BY created_at DESC');
     res.json(result.rows);
 };
+
+export const deleteContact = async (req, res) => {
+    
+}

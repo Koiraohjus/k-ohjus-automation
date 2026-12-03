@@ -86,3 +86,27 @@ export const toggleHandled = async (
     })
   }
 }
+
+export const deleteContact = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { id } = req.params
+
+    await pool.query(
+      `DELETE FROM contacts
+       WHERE id = $1`,
+      [id]
+    )
+
+    res.status(204).end()
+
+  } catch (error) {
+    console.error(error)
+
+    res.status(500).json({
+      error: 'Failed to delete contact'
+    })
+  }
+}

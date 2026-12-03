@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react'
-import { getContacts, toggleHandled } from '../services/ContactService'
+import { deleteContact, getContacts, toggleHandled } from '../services/ContactService'
 import { useNavigate } from 'react-router-dom'
 import './Admin.css'
 
@@ -45,11 +45,25 @@ const handledCount = contacts.filter(
     fetchContacs()
   }, [])
 
-  const handleToggle = async (id: number) =>{
+  const handleToggle = async (id: number) => {
     await toggleHandled(id)
 
     const data = await getContacts()
     setContacts(data)
+  }
+
+  const handleDelete = async (id: number) => {
+    if (
+    window.confirm(
+      'Poistetaanko yhteydenotto pysyvästi?'
+    )
+  ) {
+    await deleteContact(id)
+
+    const data = await getContacts()
+
+    setContacts(data)
+    }
   }
 
   const handleLogout = () => {
@@ -78,6 +92,27 @@ const handledCount = contacts.filter(
         >
           Kirjaudu ulos
         </button>
+      </div>
+      <div className='dashboard'>
+        <div className='dashboard-card'>
+          <h2>Yhteensä</h2>
+          <div className='total-card'>
+            <p>{totalCount}</p>
+          </div>
+        </div>
+        <div className='dashboard-card'>
+          <h2>Avoinna</h2>
+          <div className='open-card'>
+            <p>{openCount}</p>
+          </div>
+        </div>
+        <div className='dashboard-card'>
+          <h2>Käsitelty</h2>
+          <div className='handled-card'>
+            <p>{handledCount}</p>
+          </div>
+        </div>
+
       </div>
       <div className="filter-buttons">
         <button
@@ -161,6 +196,12 @@ const handledCount = contacts.filter(
               ? 'Palauta käsittelemättömäksi'
               : 'Merkitse käsitellyksi'}
           </button>
+          {contact.handled && 
+          <button
+            className='delete-button'
+            onClick={() => handleDelete(contact.id)}>
+              Poista
+            </button>}
         </div>
       ))}
     </div>
