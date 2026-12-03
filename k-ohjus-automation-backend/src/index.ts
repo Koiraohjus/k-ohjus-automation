@@ -10,15 +10,11 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-const register = new client.Registry()
-
-client.collectDefaultMetrics({
-    register,
-})
+client.collectDefaultMetrics()
 
 app.get('/metrics', async (_req, res) => {
-  res.set('Content-Type', register.contentType)
-  res.end(await register.metrics())
+  res.set('Content-Type', client.register.contentType)
+  res.end(await client.register.metrics())
 })
 //Use this endpoint for contact router
 app.use('/api/contact', contactRouter)

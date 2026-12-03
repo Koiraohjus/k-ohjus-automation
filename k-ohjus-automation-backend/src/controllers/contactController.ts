@@ -1,6 +1,7 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
 import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
+import { contactCounter } from '../metrics.js';
 
 //Function which can be exported
 export const createContact = async (
@@ -99,6 +100,7 @@ export const toggleHandled = async (
       RETURNING *`,
       [id]
     )
+    contactCounter.inc()
     res.status(200).json(result.rows[0])
   }catch (error){
     console.error(error)
