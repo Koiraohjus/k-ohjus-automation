@@ -49,9 +49,7 @@ export const createContact = async (
       }      
     )
     try {
-      console.log("Before")
       await sendContactNotification(contact);
-      console.log("after")
     } catch (error) {
       console.error(error)
     }
