@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
 import { getContacts, toggleHandled } from '../services/ContactService'
+import { useNavigate } from 'react-router-dom'
 import './Admin.css'
 
 interface Contact {
@@ -16,6 +17,16 @@ interface Contact {
 const Admin = () => {
   const [contacts, setContacts] = useState<Contact[]>([])
   const [filter, setFilter] = useState('all')
+
+  const navigate = useNavigate()
+
+  const token = localStorage.getItem('token')
+
+  useEffect(() => {
+    if (!token) {
+      navigate('/login')
+    }
+  }, [token, navigate])
 
   const totalCount = contacts.length
   const openCount = contacts.filter(
@@ -41,6 +52,11 @@ const handledCount = contacts.filter(
     setContacts(data)
   }
 
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    navigate('/login')
+  }
+
   const filteredContacts = contacts.filter(contact => {
     if(filter === 'open'){
       return !contact.handled
@@ -53,8 +69,16 @@ const handledCount = contacts.filter(
 
   return(
         <div className="admin-page">
-      <h1>Yhteydenotot</h1>
+      <div className="admin-header">
+        <h1>Yhteydenotot</h1>
 
+        <button
+          className="logout-button"
+          onClick={handleLogout}
+        >
+          Kirjaudu ulos
+        </button>
+      </div>
       <div className="filter-buttons">
         <button
         className={
