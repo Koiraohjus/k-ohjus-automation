@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:17
+
+    environment:
+      POSTGRES_DB: kohjus
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5433:5432"
+
+  frontend:
+    build: ./k-ohjus-automation-frontend
+
+    ports:
+    - "3000:3000"
+
+    depends_on:
+      - backend
+  backend:
+    build: ./k-ohjus-automation-backend
+
+    ports:
+      - "3001:3001"
+
+    env_file:
+      - ./k-ohjus-automation-backend/.env
+
+    depends_on:
+      - postgres

@@ -22,7 +22,8 @@ export const login = async (
         error: 'Invalid username or password'       
       })
     }
-
+    console.log("user.password", user.password);
+    console.log("user.password_hash", user.password_hash);
     const passwordCorrect = await bcrypt.compare(
       password,
       user.password_hash
