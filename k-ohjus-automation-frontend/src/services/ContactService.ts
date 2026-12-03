@@ -1,5 +1,6 @@
 import axios from 'axios'
-const baseUrl = 'https://k-ohjus-automation-backend.onrender.com/api/contact'
+const apiUrl = import.meta.env.VITE_API_URL
+const baseUrl = `${apiUrl}/contact`
 
 interface NewContact {
   name: string
@@ -9,8 +10,16 @@ interface NewContact {
   message: string
 }
 
+const getToken = () => {
+  return localStorage.getItem('token')
+}
+
 export const getContacts = async () => {
-  const response = await axios.get(baseUrl)
+  const response = await axios.get(baseUrl, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`
+    }
+  })
   return response.data
 }
 
@@ -22,9 +31,18 @@ export const createContact = async (
   return response.data
 }
 
-export const toggleHandled = async (id: number) => {
+export const toggleHandled = async (
+  id: number
+) => {
   const response = await axios.patch(
-    `${baseUrl}/${id}`
+    `${baseUrl}/${id}`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${getToken()}`
+      }
+    }
   )
+
   return response.data
 }

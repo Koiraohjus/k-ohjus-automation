@@ -27,7 +27,6 @@ export const login = async (
       password,
       user.password_hash
     )
-    console.log(passwordCorrect)
 
     if (!passwordCorrect) {
       return res.status(401).json({

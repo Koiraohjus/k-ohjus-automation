@@ -2,6 +2,6 @@
 
 import bcrypt from 'bcrypt'
 
-const hash = await bcrypt.hash('Saatana1!', 10)
+const hash = await bcrypt.hash('', 10)
 
 console.log(hash)
