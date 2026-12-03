@@ -40,17 +40,7 @@ export const createContact = async (
       email,
       message,
     };
-   /* try {
-      await sendContactNotification(contact);
-    } catch (error) {
-      console.error("Admin email failed:", error);
-    }
 
-    try {
-      await sendConfirmationEmail(contact);
-    } catch (error) {
-      console.error("Confirmation email failed:", error);
-    }*/
 //Return created contact
     res.status(201).json({
       success: true,
@@ -58,11 +48,14 @@ export const createContact = async (
       contact: result.rows[0]
       }      
     )
-    sendContactNotification(contact)
-    .catch(err => console.error(err))
+    try {
+      await sendContactNotification(contact);
+      } catch (error) {
+      console.error(error);
+      }
 
-    sendConfirmationEmail(contact)
-    .catch(err => console.error(err))
+    //sendConfirmationEmail(contact)
+    //.catch(err => console.error(err))
   } catch (error) {
     console.error(error)
 
