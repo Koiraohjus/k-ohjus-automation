@@ -53,7 +53,6 @@ export const createContact = async (
       } catch (error) {
         console.error(error)
       }*/
-      try {
         await sendConfirmationEmail(contact);
       } catch (error) {
         console.error(error)
