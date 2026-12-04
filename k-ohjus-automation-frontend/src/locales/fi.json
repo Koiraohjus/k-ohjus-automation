@@ -50,5 +50,13 @@
     "devopsDescription": "Web-pohjainen dashboard GitHub-repositorion aktiivisuuden, commit-historian ja CI/CD-prosessien seurantaan. Sovellus kerää ja visualisoi tietoa useista lähteistä tarjoten keskitetyn näkymän projektin tilanteeseen.",
 
     "github": "GitHub"
-  }
+  },
+    "footer": {
+    "contact": "Yhteystiedot",
+    "github": "GitHub"
+  },
+  "contactPage": {
+  "title": "Yhteystiedot",
+  "contact": "Ota yhteyttä"
+}
 }

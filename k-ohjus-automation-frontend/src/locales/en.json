@@ -49,5 +49,13 @@
     "devopsDescription": "A web-based dashboard for monitoring GitHub repository activity, commit history, and CI/CD processes. The application collects and visualizes information from multiple sources, providing a centralized view of project status.",
 
     "github": "GitHub"
-  }
+  },
+    "footer": {
+    "contact": "Contact Information",
+    "github": "GitHub"
+},
+"contactPage": {
+  "title": "Contact Information",
+  "contact": "Get in Touch"
+}
 }

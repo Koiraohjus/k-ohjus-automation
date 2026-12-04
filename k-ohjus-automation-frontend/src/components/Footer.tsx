@@ -1,6 +1,8 @@
 import './Footer.css'
+import { useTranslation } from "react-i18next"
 
 const Footer = () => {
+    const { t } = useTranslation()
     return(
         <div className="footer">
             <div className="company">
@@ -8,7 +10,7 @@ const Footer = () => {
                 <p>Espoo</p>
             </div>
             <div className="contact">
-                <h3>Yhteystiedot</h3>
+                <h3>{t("footer.contact")}</h3>
                 <a href="https://github.com/Koiraohjus" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href=""></a>
             </div>
