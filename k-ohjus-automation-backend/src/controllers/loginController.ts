@@ -2,6 +2,7 @@ import { Request, Response} from 'express'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import pool from '../db/pool.js'
+import { adminLoginsCounter } from '../metrics.js'
 
 export const login = async (
     req: Request,
@@ -45,7 +46,7 @@ export const login = async (
         expiresIn: '7d'
       }
     )
-
+    adminLoginsCounter.inc()
     res.status(200).json({
       token,
       username: user.username

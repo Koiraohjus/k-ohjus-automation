@@ -1,7 +1,7 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
 import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
-import { contactsCreatedCounter , contactsCompletedCounter } from '../metrics.js';
+import { contactsCreatedCounter , contactsCompletedCounter, emailsSentCounter } from '../metrics.js';
 
 //Function which can be exported
 export const createContact = async (
@@ -30,7 +30,7 @@ export const createContact = async (
     const result = await pool.query(
       `INSERT INTO contacts
        (name, company, phone, email, message)
-       VALUES ($1, $2, $3, $4, $5)
+       VALUES ($1, $2, $3, $4, $5)s
        RETURNING *`,
       [name, company, phone, email, message]
     )
@@ -52,11 +52,13 @@ export const createContact = async (
     )
     try {
       await sendContactNotification(contact);
+      emailsSentCounter.inc()
     } catch (error) {
       console.error(error)
     }
     try{
       await sendConfirmationEmail(contact);
+       emailsSentCounter.inc()
     } catch (error) {
       console.error(error)
     }
