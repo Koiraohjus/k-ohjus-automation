@@ -16,8 +16,8 @@
   background-color: white;
   border-radius: 10px;
   padding: 2rem;
-
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  min-width: 0;
 }
 
 .contact-card h2 {
@@ -38,7 +38,17 @@
 }
 
 @media (max-width: 768px) {
+  .contact-page {
+    padding: 2rem 1rem;
+  }
+
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-card {
+    padding: 1rem;
+    min-width: 0;
   }
 }
