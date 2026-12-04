@@ -9,7 +9,7 @@ const Contact = () => {
           <div className='contact-card'>
             <p>K-Ohjus Automation</p>
             <p>Espoo</p>
-            <p>+35840 7964447</p>
+            <p>+35841 7964447</p>
             <p>laitinentee@gmail.com</p>
             <a href='https://github.com/Koiraohjus'>GitHub</a>
           </div>
