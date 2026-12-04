@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react'
 import { deleteContact, getContacts, toggleHandled } from '../services/ContactService'
 import { getStats } from '../services/StatsService'
+import { getAuditLog} from '../services/AuditService'
 import { useNavigate } from 'react-router-dom'
 import './Admin.css'
 
@@ -18,7 +19,14 @@ interface Contact {
 interface Stats {
   created: number
   deleted: number     
-}   
+} 
+
+interface AuditLog {
+  id: number
+  action: string
+  details: string
+  created_at: string
+}
 
 const Admin = () => {
   const [contacts, setContacts] = useState<Contact[]>([])
@@ -27,6 +35,7 @@ const Admin = () => {
     created: 0,
     deleted: 0
   })
+  const [auditLog, setAuditLog] = useState<AuditLog[]>([])
 
   const navigate = useNavigate()
 
@@ -63,6 +72,15 @@ const handledCount = contacts.filter(
     fetchStats()
   }, []) 
 
+  useEffect(() => {
+  const fetchAuditLog = async () => {
+    const data = await getAuditLog()
+    setAuditLog(data)
+  }
+
+  fetchAuditLog()
+}, [])
+
   const handleToggle = async (id: number) => {
     await toggleHandled(id)
 
@@ -98,6 +116,12 @@ const handledCount = contacts.filter(
     }
     return true
   })
+
+  const actionLabels: Record<string, string> = {
+    ADMIN_LOGIN: "🔐 Admin logged in",
+    CONTACT_CREATED: "📧 New contact form submitted",
+    CONTACT_DELETED: "🗑️ Contact deleted"
+  }
 
   return(
         <div className="admin-page">
@@ -228,6 +252,30 @@ const handledCount = contacts.filter(
             </button>}
         </div>
       ))}
+      <div className="audit-log">
+        <h3>Recent Activity</h3>
+
+        {auditLog.map(log => (
+          <div
+            key={log.id}
+            className="audit-item"
+          >
+            <div className="audit-action">
+              {actionLabels[log.action] || log.action}
+            </div>
+
+            <div className="audit-details">
+              {log.details}
+            </div>
+
+            <div className="audit-date">
+              {new Date(
+                log.created_at
+              ).toLocaleString("fi-FI")}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

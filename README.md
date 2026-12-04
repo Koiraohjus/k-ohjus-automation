@@ -1,158 +1,62 @@
 # K-Ohjus Automation
 
-Yrityssivusto ja yhteydenottojen hallintajärjestelmä K-Ohjus Automationille.
+A full-stack company website and contact management system built for an industrial automation business.
 
-## Ominaisuudet
+## Features
 
-### Julkinen sivusto
+- Responsive company website
+- Contact form with email notifications
+- PostgreSQL database
+- JWT authentication
+- Admin dashboard
+- Contact management
+- Activity audit log
+- Prometheus metrics
+- Docker support
+- GitHub Actions CI/CD
 
-- Etusivu
-- Palvelut
-- Referenssit
-- Yhteydenottolomake
-
-### Yhteydenotot
-
-- Lomake tallentaa tiedot PostgreSQL-tietokantaan
-- Yhteydenotot näkyvät admin-paneelissa
-- Yhteydenotto voidaan merkitä käsitellyksi
-- Käsitelty tila voidaan palauttaa
-- Käsitellyt yhteydenotot voidaan poistaa
-
-### Admin-paneeli
-
-- JWT-autentikointi
-- Kirjautuminen ja uloskirjautuminen
-- Dashboard
-  - Yhteensä
-  - Käsittelemättömät
-  - Käsitellyt
-- Suodatus:
-  - Kaikki
-  - Käsittelemättömät
-  - Käsitellyt
-
-## Teknologiat
+## Tech Stack
 
 ### Frontend
 
 - React
 - TypeScript
-- React Router
-- Axios
 - CSS
 
 ### Backend
 
 - Node.js
 - Express
-- TypeScript
-
-### Tietokanta
-
 - PostgreSQL
 
-### Autentikointi
+### DevOps
 
-- JWT (JSON Web Token)
-- bcrypt
+- Docker
+- Docker Compose
+- GitHub Actions
+- Prometheus
 
-### Pilvipalvelut
+## Screenshots
 
-- Render
-- PostgreSQL Render Database
+### Home Page
 
-## Projektin rakenne
+![Home Page](screenshots/homepage.png)
 
-Frontend:
+### Contact Form
 
-```text
-src/
-├── pages/
-├── components/
-├── services/
-└── assets/
-```
+![Contact Form](screenshots/contact-form.png)
 
-Backend:
+### Admin Dashboard
 
-```text
-src/
-├── controllers/
-├── routes/
-├── middleware/
-├── db/
-└── index.ts
-```
+![Admin Dashboard](screenshots/admin-dashboard.png)
 
-## API
+### Audit Log
 
-### Login
+![Audit Log](screenshots/audit-log.pnng)
 
-```http
-POST /api/login
-```
+## Future Improvements
 
-### Yhteydenotot
-
-```http
-POST /api/contact
-GET /api/contact
-PATCH /api/contact/:id
-DELETE /api/contact/:id
-```
-
-### Suojatut reitit
-
-Seuraavat endpointit vaativat JWT-tokenin:
-
-```http
-GET /api/contact
-PATCH /api/contact/:id
-DELETE /api/contact/:id
-```
-
-Authorization-header:
-
-```http
-Authorization: Bearer <token>
-```
-
-## Ympäristömuuttujat
-
-Frontend:
-
-```env
-VITE_API_URL=http://localhost:3001/api
-```
-
-Backend:
-
-```env
-DATABASE_URL=...
-JWT_SECRET=...
-```
-
-## Kehitys
-
-Frontend:
-
-```bash
-npm install
-npm run dev
-```
-
-Backend:
-
-```bash
-npm install
-npm run dev
-```
-
-## Tuotanto
-
-Frontend ja backend on julkaistu Renderissä.
-
-## Tulevat ominaisuudet
-- Yhteydenottojen vienti CSV-muotoon
-- Admin-tilastot
+- Multi-language support (FI / EN)
+- Grafana dashboards
+- User management
+- Role-based permissions
