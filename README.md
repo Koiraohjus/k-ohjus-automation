@@ -52,7 +52,7 @@ A full-stack company website and contact management system built for an industri
 
 ### Audit Log
 
-![Audit Log](screenshots/audit-log.pnng)
+![Audit Log](screenshots/audit-log.png)
 
 ## Future Improvements
 
