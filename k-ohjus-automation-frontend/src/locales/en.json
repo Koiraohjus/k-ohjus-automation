@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "name": "Name",
+    "company": "Company",
+    "phone": "Phone",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+
+    "header": "Request a Quote or Get in Touch",
+    "description": "Tell us about your project or send us an inquiry. We aim to respond within one business day.",
+
+    "requiredFields": "Please fill in all required fields",
+    "success": "Thank you for contacting us. We will get back to you as soon as possible.",
+    "error": "Failed to send message"
+    },
+  "hero": {
+    "subtitle": "Smart Automation and Software Solutions.",
+    "description": "We combine automation engineering and software development expertise to deliver reliable solutions for industrial operations and digital services."
+  },
+    "services": {
+    "title": "Services",
+    "intro": "K-Ohjus Automation provides automation and software development services for industrial, building automation, and digital system needs. Our goal is to deliver reliable, maintainable solutions tailored to customer requirements, from design to commissioning.",
+
+    "automationTitle": "Automation Design",
+    "automationDescription": "Design of automation systems for industrial and building automation applications. Solutions are developed with a focus on usability, scalability, and long-term maintainability.",
+
+    "plcTitle": "PLC Programming",
+    "plcDescription": "Development, testing, and commissioning of PLC software for various automation environments. Solutions are implemented according to customer process requirements with safety and reliability in mind.",
+
+    "scadaTitle": "HMI / SCADA",
+    "scadaDescription": "Design of operator interfaces, visualizations, and supervisory systems. Clear and user-friendly interfaces improve process control, monitoring, and troubleshooting.",
+
+    "fullstackTitle": "Full-Stack Development",
+    "fullstackDescription": "Development of modern web applications and APIs using React, Node.js, and database technologies. Solutions can be delivered from frontend user interfaces to backend systems."
+  },
+   "projects": {
+    "title": "Projects",
+    "intro": "Below are examples of projects and technologies used in practical software and system development.",
+
+    "devopsTitle": "DevOps Dashboard",
+    "devopsDescription": "A web-based dashboard for monitoring GitHub repository activity, commit history, and CI/CD processes. The application collects and visualizes information from multiple sources, providing a centralized view of project status.",
+
+    "github": "GitHub"
+  }
+}

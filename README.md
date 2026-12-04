@@ -4,6 +4,7 @@ A full-stack company website and contact management system built for an industri
 
 ## Features
 
+- Multilingual support (Finnish / English)
 - Responsive company website
 - Contact form with email notifications
 - PostgreSQL database

@@ -1,0 +1,54 @@
+{
+  "nav": {
+    "home": "Etusivu",
+    "services": "Palvelut",
+    "projects": "Projektit",
+    "contact": "Yhteystiedot"
+  },
+  "contact": {
+    "title": "Ota yhteyttä",
+    "name": "Nimi",
+    "company": "Yritys",
+    "phone": "Puhelin",
+    "email": "Sähköposti",
+    "message": "Viesti",
+    "send": "Lähetä viesti",
+
+    "header": "Pyydä tarjous tai kysy lisää",
+    "description": "Kerro projektistasi tai jätä yhteydenottopyyntö. Pyrimme vastaamaan saman työpäivän aikana.",
+
+    "requiredFields": "Täytä pakolliset kentät",
+    "success": "Kiitos yhteydenotostasi! Palaamme asiaan mahdollisimman pian.",
+    "error": "Viestin lähetys epäonnistui"
+    },
+  "hero": {
+    "subtitle": "Älykkäitä automaatio- ja ohjelmistoratkaisuja.",
+    "description": "Yhdistämme automaatiotekniikan ja ohjelmistokehityksen osaamisen tarjotaksemme luotettavia ratkaisuja teollisuuden ja digitaalisten palveluiden tarpeisiin."
+  },
+
+    "services": {
+    "title": "Palvelut",
+    "intro": "K-Ohjus Automation tarjoaa automaatio- ja ohjelmistopalveluita teollisuuden, kiinteistöautomaation ja digitaalisten järjestelmien tarpeisiin. Tavoitteena on toimittaa luotettavia, ylläpidettäviä ja asiakkaan vaatimuksia vastaavia ratkaisuja suunnittelusta käyttöönottoon.",
+
+    "automationTitle": "Automaatiosuunnittelu",
+    "automationDescription": "Automaatiojärjestelmien suunnittelu teollisuuden ja kiinteistöjen tarpeisiin. Suunnittelu toteutetaan huomioiden käytettävyys, laajennettavuus sekä järjestelmän elinkaaren aikainen ylläpidettävyys.",
+
+    "plcTitle": "PLC-ohjelmointi",
+    "plcDescription": "PLC-ohjelmistojen kehitys, testaus ja käyttöönotto eri automaatioympäristöihin. Ratkaisut toteutetaan asiakkaan prosessivaatimusten mukaisesti turvallisuus ja luotettavuus huomioiden.",
+
+    "scadaTitle": "HMI / SCADA",
+    "scadaDescription": "Käyttöliittymien, visualisointien ja valvomoratkaisujen suunnittelu. Selkeät ja käyttäjäystävälliset näkymät helpottavat prosessien hallintaa, valvontaa ja vianetsintää.",
+
+    "fullstackTitle": "Fullstack-kehitys",
+    "fullstackDescription": "Modernien web-sovellusten ja rajapintojen kehitys React-, Node.js- ja tietokantateknologioilla. Ratkaisut voidaan toteuttaa aina käyttöliittymästä backend-järjestelmiin asti."
+  },
+    "projects": {
+    "title": "Projektit",
+    "intro": "Alla on esimerkkejä projekteista ja teknologioista, joita on hyödynnetty käytännön ohjelmisto- ja järjestelmäkehityksessä.",
+
+    "devopsTitle": "DevOps Dashboard",
+    "devopsDescription": "Web-pohjainen dashboard GitHub-repositorion aktiivisuuden, commit-historian ja CI/CD-prosessien seurantaan. Sovellus kerää ja visualisoi tietoa useista lähteistä tarjoten keskitetyn näkymän projektin tilanteeseen.",
+
+    "github": "GitHub"
+  }
+}

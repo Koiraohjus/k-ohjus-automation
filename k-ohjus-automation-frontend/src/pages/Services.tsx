@@ -1,34 +1,28 @@
 import './Services.css'
+import { useTranslation } from "react-i18next";
 
 const Services = () => {
+  const { t } = useTranslation();
   return (
     <div>
-      <h1>Palvelut</h1>
-      <p>K-Ohjus Automation tarjoaa automaatio- ja ohjelmistopalveluita teollisuuden
-        , kiinteistöautomaation ja digitaalisten järjestelmien tarpeisiin.
-         Tavoitteena on toimittaa luotettavia, ylläpidettäviä ja asiakkaan vaatimuksia vastaavia
-          ratkaisuja suunnittelusta käyttöönottoon.</p>
+      <h1>{t("services.title")}</h1>
+      <p>{t("services.intro")}</p>
       <div className='services-grid'>
         <div className="service-card">
-          <h2>Automaatiosuunnittelu</h2>
-          <p>Automaatiojärjestelmien suunnittelu teollisuuden ja kiinteistöjen tarpeisiin.
-             Suunnittelu toteutetaan huomioiden käytettävyys, laajennettavuus
-              sekä järjestelmän elinkaaren aikainen ylläpidettävyys.</p>
+          <h2>{t("services.automationTitle")}</h2>
+          <p>{t("services.automationDescription")}</p>
         </div>
         <div className="service-card">
-          <h2>PLC-ohjelmointi</h2>
-          <p>PLC-ohjelmistojen kehitys, testaus ja käyttöönotto eri automaatioympäristöihin.
-             Ratkaisut toteutetaan asiakkaan prosessivaatimusten mukaisesti turvallisuus ja luotettavuus huomioiden.</p>
+          <h2>{t("services.plcTitle")}</h2>
+          <p>{t("services.plcDescription")}</p>
         </div>
       <div className="service-card">
-          <h2>HMI / SCADA</h2>
-          <p>Käyttöliittymien, visualisointien ja valvomoratkaisujen suunnittelu.
-             Selkeät ja käyttäjäystävälliset näkymät helpottavat prosessien hallintaa, valvontaa ja vianetsintää.</p>
+          <h2>{t("services.scadaTitle")}</h2>
+          <p>{t("services.scadaDescription")}</p>
         </div>
       <div className="service-card">
-          <h2>Fullstack-kehitys</h2>
-          <p>Modernien web-sovellusten ja rajapintojen kehitys React-, Node.js- ja tietokantateknologioilla.
-             Ratkaisut voidaan toteuttaa aina käyttöliittymästä backend-järjestelmiin asti.</p>
+          <h2>{t("services.fullstackTitle")}</h2>
+          <p>{t("services.fullstackDescription")}</p>
         </div>  
       </div> 
     </div>

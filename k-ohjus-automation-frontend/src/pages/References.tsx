@@ -1,15 +1,15 @@
 import './References.css'
+import { useTranslation } from "react-i18next";
 
 const References = () => {
+  const { t } = useTranslation();
   return (
     <div className='references'>
-      <h1>Referenssit</h1>
-      <p>Alla on esimerkkejä projekteista ja teknologioista,
-         joita on hyödynnetty käytännön ohjelmisto- ja järjestelmäkehityksessä.</p>
+      <h1>{t("projects.title")}</h1>
+      <p>{t("projects.intro")}</p>
       <div className='reference-card'>
-        <h2>DevOps Dashboard</h2>
-        <p>Web-pohjainen dashboard GitHub-repositorion aktiivisuuden, commit-historian ja CI/CD-prosessien seurantaan.
-           Sovellus kerää ja visualisoi tietoa useista lähteistä tarjoten keskitetyn näkymän projektin tilanteeseen.</p>
+        <h2>{t("projects.devopsTitle")}</h2>
+        <p>{t("projects.devopsDescription")}</p>
         <div className='tech-list'>
           <span>React</span>
           <span>TypeScript</span>

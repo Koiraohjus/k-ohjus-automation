@@ -1,6 +1,7 @@
 import './ContactForm.css'
 import { useState } from 'react'
 import { createContact } from '../services/ContactService'
+import { useTranslation } from "react-i18next"
 
 const ContactForm = () => {
   const [name, setName] = useState('')
@@ -10,6 +11,8 @@ const ContactForm = () => {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+
+  const { t } = useTranslation()
 
   const handleSubmit = async (
     event: React.FormEvent
@@ -21,7 +24,7 @@ const ContactForm = () => {
       !email.trim() ||
       !message.trim()
     ) {
-      setError('Täytä pakolliset kentät')
+      setError(t("contact.requiredFields"))
       return
     }
 
@@ -40,7 +43,7 @@ const ContactForm = () => {
       await createContact(newContact)
 
       setSuccess(
-        'Kiitos yhteydenotostasi! Palaamme asiaan mahdollisimman pian.'
+        t("contact.success")
       )
 
       setName('')
@@ -49,17 +52,16 @@ const ContactForm = () => {
       setEmail('')
       setMessage('')
     } catch {
-      setError('Viestin lähetys epäonnistui')
+      setError(t("contact.error"))
     }
   }
 
   return (
     <div className="contact-form-container">
       <div className="contact-form-header">
-        <h2>Pyydä tarjous tai kysy lisää</h2>
+        <h2>{t("contact.header")}</h2>
         <p>
-          Kerro projektistasi tai jätä yhteydenottopyyntö.
-          Pyrimme vastaamaan saman työpäivän aikana.
+          {t("contact.description")}
         </p>
       </div>
 
@@ -80,7 +82,7 @@ const ContactForm = () => {
         className="contact-form"
       >
         <div className="form-group">
-          <label>Nimi *</label>
+          <label>{t("contact.title")} *</label>
           <input
             type="text"
             value={name}
@@ -91,7 +93,7 @@ const ContactForm = () => {
         </div>
 
         <div className="form-group">
-          <label>Yritys</label>
+          <label>{t("contact.company")}</label>
           <input
             type="text"
             value={company}
@@ -102,7 +104,7 @@ const ContactForm = () => {
         </div>
 
         <div className="form-group">
-          <label>Puhelin</label>
+          <label>{t("contact.phone")}</label>
           <input
             type="tel"
             value={phone}
@@ -113,7 +115,7 @@ const ContactForm = () => {
         </div>
 
         <div className="form-group">
-          <label>Sähköposti *</label>
+          <label>{t("contact.email")} *</label>
           <input
             type="email"
             value={email}
@@ -124,7 +126,7 @@ const ContactForm = () => {
         </div>
 
         <div className="form-group">
-          <label>Viesti *</label>
+          <label>{t("contact.message")} *</label>
           <textarea
             value={message}
             onChange={({ target }) =>
@@ -134,7 +136,7 @@ const ContactForm = () => {
         </div>
 
         <button type="submit">
-          Lähetä viesti
+          {t("contact.send")}
         </button>
       </form>
     </div>
