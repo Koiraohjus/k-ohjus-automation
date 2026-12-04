@@ -3,6 +3,7 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import pool from '../db/pool.js'
 import { adminLoginsCounter } from '../metrics.js'
+import { logAction } from "../services/auditService.js";
 
 export const login = async (
     req: Request,
@@ -23,8 +24,6 @@ export const login = async (
         error: 'Invalid username or password'       
       })
     }
-    console.log("user.password", user.password);
-    console.log("user.password_hash", user.password_hash);
     const passwordCorrect = await bcrypt.compare(
       password,
       user.password_hash
@@ -47,6 +46,12 @@ export const login = async (
       }
     )
     adminLoginsCounter.inc()
+
+    await logAction(
+      "ADMIN_LOGIN",
+      `User: ${username}`
+    )
+
     res.status(200).json({
       token,
       username: user.username

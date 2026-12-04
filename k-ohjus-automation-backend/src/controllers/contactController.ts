@@ -1,7 +1,8 @@
 import { Request, Response } from 'express'
 import pool from '../db/pool.js'
-import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js";
-import { contactsCreatedCounter , contactsCompletedCounter, emailsSentCounter } from '../metrics.js';
+import { sendContactNotification, sendConfirmationEmail } from "../services/emailService.js"
+import { contactsCreatedCounter , contactsCompletedCounter, emailsSentCounter } from '../metrics.js'
+import { logAction } from "../services/auditService.js";
 
 //Function which can be exported
 export const createContact = async (
@@ -35,6 +36,10 @@ export const createContact = async (
       [name, company, phone, email, message]
     )
     contactsCreatedCounter.inc()
+    await logAction(
+      "CONTACT_CREATED",
+      email
+    );
     const contact = {
       name,
       company,
@@ -126,6 +131,18 @@ export const deleteContact = async (
       [id]
     )
     contactsCompletedCounter.inc()
+
+    const contactResult = await pool.query(
+      `SELECT name, email
+      FROM contacts
+      WHERE id = $1`,
+      [id]
+    );
+    const contact = contactResult.rows[0];
+    await logAction(
+      "CONTACT_DELETED",
+      `${contact.name} (${contact.email})`
+    );
     res.status(204).end()
 
   } catch (error) {

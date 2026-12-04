@@ -4,6 +4,7 @@ import pool from './db/pool.js'
 import contactRouter from './routes/contactRoutes.js'
 import loginRouter from './routes/loginRoutes.js'
 import statsRouter from './routes/statsRoutes.js'
+import auditRouter from './routes/auditRoutes.js'
 import client from 'prom-client'
 
 const app = express()
@@ -21,6 +22,7 @@ app.get('/metrics', async (_req, res) => {
 app.use('/api/contact', contactRouter)
 app.use('/api/login', loginRouter)
 app.use('/api/stats', statsRouter)
+app.use('/api/audit', auditRouter)
 
 app.get('/api/health', async (_req, res) => {
     const result = await pool.query('SELECT NOW()')
