@@ -7,6 +7,11 @@ import client from 'prom-client'
 
 const app = express()
 
+app.use((req, res, next) => {
+  console.log(new Date().toISOString(), req.method, req.url, req.headers['user-agent']);
+  next();
+});
+
 app.use(cors())
 app.use(express.json())
 
