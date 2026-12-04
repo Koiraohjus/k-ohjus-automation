@@ -169,3 +169,7 @@
 .handled-card {
   border-top: 4px solid #22c55e;
 }
+
+.deleted-card {
+  border-top: 4px solid #dc2626;
+}

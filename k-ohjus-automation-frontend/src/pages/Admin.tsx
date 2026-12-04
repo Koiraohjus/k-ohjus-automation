@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
 import { deleteContact, getContacts, toggleHandled } from '../services/ContactService'
+import { getStats } from '../services/StatsService'
 import { useNavigate } from 'react-router-dom'
 import './Admin.css'
 
@@ -14,9 +15,18 @@ interface Contact {
   handled: boolean
 }
 
+interface Stats {
+  created: number
+  deleted: number     
+}   
+
 const Admin = () => {
   const [contacts, setContacts] = useState<Contact[]>([])
   const [filter, setFilter] = useState('all')
+  const [stats, setStats] = useState<Stats>({
+    created: 0,
+    deleted: 0
+  })
 
   const navigate = useNavigate()
 
@@ -38,12 +48,20 @@ const handledCount = contacts.filter(
 ).length
 
   useEffect(() => {
-    const fetchContacs = async() =>{
+    const fetchContacs = async() => {
       const data = await getContacts()
       setContacts(data)
     } 
     fetchContacs()
   }, [])
+
+  useEffect(() => {
+    const fetchStats = async() => {
+      const data = await getStats()
+      setStats(data)
+    }
+    fetchStats()
+  }, []) 
 
   const handleToggle = async (id: number) => {
     await toggleHandled(id)
@@ -110,6 +128,12 @@ const handledCount = contacts.filter(
           <h2>Käsitelty</h2>
           <div className='handled-card'>
             <p>{handledCount}</p>
+          </div>
+        </div>
+        <div className='dashboard-card'>
+          <h2>Poistettu</h2>
+          <div className='deleted-card'>
+            <p>{stats?.deleted}</p>
           </div>
         </div>
 

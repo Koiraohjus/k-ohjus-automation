@@ -19,3 +19,5 @@ export const emailsSentCounter = new client.Counter({
   name: "emails_sent_total",
   help: "Total emails sent",
 });
+
+export {client}

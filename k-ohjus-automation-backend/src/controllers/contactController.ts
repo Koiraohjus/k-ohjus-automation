@@ -30,7 +30,7 @@ export const createContact = async (
     const result = await pool.query(
       `INSERT INTO contacts
        (name, company, phone, email, message)
-       VALUES ($1, $2, $3, $4, $5)s
+       VALUES ($1, $2, $3, $4, $5)
        RETURNING *`,
       [name, company, phone, email, message]
     )
